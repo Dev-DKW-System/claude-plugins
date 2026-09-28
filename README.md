@@ -1,6 +1,9 @@
-# Plugins do Claude Code — DKW System
+# Plugins de IA — DKW System
 
-## Instalar
+Funcionam no **Claude Code** e no **Codex**. As skills são as mesmas; muda só a instalação e a forma
+de chamar (`/dkw-blog:escrever` no Claude, `$dkw-blog-escrever` no Codex).
+
+## Instalar no Claude Code
 
 Precisa do Claude Code e de acesso à org Dev-DKW-System no GitHub.
 
@@ -13,6 +16,19 @@ Depois, no Claude Code: `/dkw-blog:configurar`. Ele confere e instala o que falt
 o login no Sanity com a conta do convite.
 
 Atualizar depois: `claude plugin marketplace update dkw && claude plugin update dkw-blog@dkw`.
+
+## Instalar no Codex
+
+Precisa de acesso à org Dev-DKW-System no GitHub.
+
+```bash
+git clone https://github.com/Dev-DKW-System/claude-plugins ~/.dkw-plugins && bash ~/.dkw-plugins/codex/install.sh
+```
+
+Reinicie o Codex e rode `$dkw-blog-configurar`. Para atualizar depois: `bash ~/.dkw-plugins/codex/install.sh`.
+
+Os scripts precisam de internet e gravam fora da pasta do projeto, então o Codex vai pedir permissão
+para rodá-los fora do sandbox — é esperado.
 
 ## dkw-blog
 

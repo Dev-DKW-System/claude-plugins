@@ -9,8 +9,10 @@ user-invocable: true
 Deixa a máquina pronta em uma conversa. Quem usa pode não ser dev: explique em uma frase o que vai
 fazer antes de cada etapa, sem jargão.
 
-**Script de conferência:** `../publicar/scripts/check.sh` a partir do *Base directory* desta skill
+**Script de conferência:** `../publicar/scripts/check.sh`, a partir da pasta onde está este SKILL.md
 (`<scripts>` nos comandos). É bash puro — roda antes de o Node existir.
+
+Os scripts acessam a internet (API do Sanity, sitemap, fontes da capa) e gravam em `~/.cache/dkw-blog` e `~/.config/sanity`. Se o seu ambiente roda comandos em sandbox (o Codex, por padrão), peça permissão para rodá-los fora dele — dentro do sandbox eles falham por falta de rede.
 
 ```bash
 bash <scripts>/check.sh
@@ -41,7 +43,7 @@ export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" && nvm install --lts && nvm a
 ```
 
 Depois do nvm, cada comando `node` desta conversa precisa do mesmo `export NVM_DIR=… && . "$NVM_DIR/nvm.sh"`
-antes, porque o terminal do Claude não recarrega o perfil. Em conversas novas funciona sozinho.
+antes, porque o terminal do agente não recarrega o perfil. Em conversas novas funciona sozinho.
 
 **Nunca** instale com `sudo` e nunca peça senha de administrador — se o único caminho exigir,
 pare e diga à pessoa o que baixar (nodejs.org, versão LTS).
@@ -75,13 +77,13 @@ npx -y sanity@latest login --provider sanity     # e-mail e senha
 
 Avise antes: "vai abrir uma página no navegador; entre com a conta do convite e volte aqui". Use um
 tempo de espera longo (até 5 minutos). Se o comando não puder abrir o navegador ou travar, peça para a
-pessoa digitar `! npx sanity login` no prompt — o `!` roda o comando no terminal dela.
+pessoa rodar `npx sanity login` num terminal dela (no Claude Code, digitar `! npx sanity login` no prompt faz isso).
 
 ## 4. Conferir
 
 Rode o `check.sh` de novo. Tudo `OK` → pronto; diga como começar:
 
-- `/dkw-blog:escrever <tema>` — o Claude escreve, gera a capa e publica depois do ok;
+- `/dkw-blog:escrever <tema>` — a IA escreve, gera a capa e publica depois do ok;
 - `/dkw-blog:publicar` — publica um rascunho escrito à mão no Sanity Studio.
 
 `FALTA sanity … não tem acesso ao projeto` depois do login = a conta logada não é a do convite, ou o

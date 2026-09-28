@@ -10,7 +10,7 @@ argument-hint: "[slug do rascunho] | capa <slug> | status"
 Fecha o caminho entre **qualquer pessoa escrevendo um artigo** e o post no ar em
 `https://www.dkwsystem.com/blog/`.
 
-Quem escreve não precisa de Claude Code, nem do repositório, nem saber gerar capa: escreve no **Sanity
+Quem escreve não precisa de agente de IA, nem do repositório, nem saber gerar capa: escreve no **Sanity
 Studio** (`https://www.dkwsystem.com/studio`) e deixa como rascunho — o guia dessa parte é
 `reference/para-quem-escreve.md`, feito para ser mandado direto para a pessoa.
 
@@ -25,9 +25,11 @@ regras do blog, gerar a thumb no estilo da marca e publicar**.
   macOS) e internet, porque as fontes vêm do Google Fonts;
 - Node 22+ (os scripts usam só módulos nativos — nada de `npm install`).
 
-**Onde estão os scripts:** na pasta desta skill — o *Base directory* informado quando ela carrega. Nos
+**Onde estão os scripts:** na pasta onde está este SKILL.md. Nos
 comandos abaixo, `<skill>` é essa pasta; use o caminho absoluto. As capas geradas ficam em
 `~/.cache/dkw-blog/covers/` (`BLOG_COVERS_DIR` muda).
+
+Os scripts acessam a internet (API do Sanity, sitemap, fontes da capa) e gravam em `~/.cache/dkw-blog` e `~/.config/sanity`. Se o seu ambiente roda comandos em sandbox (o Codex, por padrão), peça permissão para rodá-los fora dele — dentro do sandbox eles falham por falta de rede.
 
 **Antes de tudo:** rode `bash <skill>/scripts/check.sh`. Se alguma linha disser `FALTA`, não siga: rode a
 skill `/dkw-blog:configurar` (ou diga à pessoa para rodá-la) e volte depois.

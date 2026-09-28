@@ -14,9 +14,11 @@ O blog é porta de entrada de SEO e de citação por outras IAs. O leitor é que
 negócio, gestor de vendas ou atendimento, agência que pode virar parceira), não quem opera a tela.
 É conteúdo educativo com a DKW System como exemplo concreto — nunca panfleto.
 
-**Scripts:** ficam na skill irmã `publicar` — a pasta `../publicar/scripts/` a partir do *Base directory*
-desta skill. Nos comandos, `<scripts>` é esse caminho absoluto. Pré-requisitos (login do Sanity,
+**Scripts:** ficam na skill irmã `publicar` — a pasta `../publicar/scripts/`, a partir da pasta onde está
+este SKILL.md. Nos comandos, `<scripts>` é esse caminho absoluto. Pré-requisitos (login do Sanity,
 Chrome, Node 22+) são os mesmos da `publicar`: confira no primeiro uso e, se faltar algo, pare e diga o quê.
+
+Os scripts acessam a internet (API do Sanity, sitemap, fontes da capa) e gravam em `~/.cache/dkw-blog` e `~/.config/sanity`. Se o seu ambiente roda comandos em sandbox (o Codex, por padrão), peça permissão para rodá-los fora dele — dentro do sandbox eles falham por falta de rede.
 
 **Antes de tudo:** rode `bash <scripts>/check.sh`. Se alguma linha disser `FALTA`, não siga: rode a
 skill `/dkw-blog:configurar` (ou diga à pessoa para rodá-la) e volte depois.
