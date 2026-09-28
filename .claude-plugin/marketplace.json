@@ -1,0 +1,15 @@
+{
+  "name": "dkw",
+  "owner": {
+    "name": "DKW System"
+  },
+  "description": "Skills do Claude Code da DKW System.",
+  "plugins": [
+    {
+      "name": "dkw-blog",
+      "source": "./plugins/dkw-blog",
+      "description": "Publica no blog do dkwsystem.com os artigos escritos no Sanity Studio: revisão editorial, capa 16:9 no estilo da marca e publicação.",
+      "version": "1.0.0"
+    }
+  ]
+}
