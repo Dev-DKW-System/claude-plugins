@@ -1,6 +1,7 @@
 // Publica no blog os rascunhos escritos por qualquer pessoa no Sanity Studio.
 //
 //   node <skill>/scripts/blog-draft.mjs list
+//   node <skill>/scripts/blog-draft.mjs create <arquivo.md> [--force]     # rascunho a partir de Markdown
 //   node <skill>/scripts/blog-draft.mjs show <slug>
 //   node <skill>/scripts/blog-draft.mjs cover <slug> --icon bot --chip "..." --chip "..." [--alt "..."]
 //   node <skill>/scripts/blog-draft.mjs publish <slug> [--dry-run]
@@ -13,6 +14,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { resolve, join } from "node:path";
 import { homedir } from "node:os";
+import { parseFrontmatter, markdownToPortableText } from "./markdown.mjs";
 
 const PROJECT = "xmyz4y2g";
 const DATASET = "production";
@@ -306,6 +308,37 @@ async function cmdPublish(slug, args) {
   console.log("o webhook do Sanity revalida o site em alguns segundos — confira a URL antes de divulgar.");
 }
 
+async function cmdCreate(file, args) {
+  if (!file || !existsSync(file)) throw new Error(`arquivo não encontrado: ${file ?? "(nenhum)"}`);
+  const { meta, body } = parseFrontmatter(readFileSync(file, "utf8"));
+  if (!meta.slug || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(meta.slug)) throw new Error(`slug inválido no frontmatter: "${meta.slug ?? ""}" (só minúsculas, números e hífens)`);
+  const refs = await query(
+    `{"author": *[_type == "author" && name == $author][0]{_id}, "category": *[_type == "category" && slug.current == $cat][0]{_id}}`,
+    { author: meta.author || "Equipe DKW System", cat: meta.category ?? "" },
+  );
+  if (!refs.author) throw new Error(`autor "${meta.author}" não existe. Veja os cadastrados com \`authors\`.`);
+  if (!refs.category) throw new Error(`categoria "${meta.category ?? ""}" não existe. Veja as cadastradas com \`categories\`.`);
+  const clash = await query(`*[_type == "post" && slug.current == $slug][0]{_id}`, { slug: meta.slug });
+  if (clash && !args.includes("--force")) {
+    throw new Error(`já existe ${clash._id.startsWith("drafts.") ? "rascunho" : "post publicado"} com o slug "${meta.slug}" (${clash._id}). Troque o slug, ou use --force para substituir.`);
+  }
+  const id = clash ? clash._id.replace(/^drafts\./, "") : `post-${meta.slug}`;
+  await mutate([{
+    createOrReplace: {
+      _id: `drafts.${id}`,
+      _type: "post",
+      title: meta.title,
+      slug: { _type: "slug", current: meta.slug },
+      excerpt: meta.excerpt,
+      author: { _type: "reference", _ref: refs.author._id },
+      categories: [{ _type: "reference", _ref: refs.category._id, _key: Math.random().toString(16).slice(2, 10) }],
+      body: markdownToPortableText(body),
+    },
+  }]);
+  console.log(`rascunho criado: drafts.${id}`);
+  console.log(`próximo passo: cover ${meta.slug} (capa) e show ${meta.slug} (revisão)`);
+}
+
 async function cmdRefs(type) {
   const rows = await query(`*[_type == $type]{_id, title, name, "slug": slug.current}|order(_id)`, { type });
   for (const r of rows) console.log(`  ${r.name ?? r.title}${r.slug ? `  (${r.slug})` : ""}`);
@@ -316,6 +349,7 @@ const [cmd, arg, ...rest] = process.argv.slice(2);
 const args = [arg, ...rest].filter(Boolean);
 try {
   if (cmd === "list") await cmdList();
+  else if (cmd === "create") await cmdCreate(arg, args);
   else if (cmd === "show") await cmdShow(arg);
   else if (cmd === "cover") await cmdCover(arg, args);
   else if (cmd === "set") await cmdSet(arg, args);
@@ -323,7 +357,7 @@ try {
   else if (cmd === "authors") await cmdRefs("author");
   else if (cmd === "categories") await cmdRefs("category");
   else {
-    console.error("uso: blog-draft.mjs list | show <slug> | cover <slug> [--icon nome --chip \"texto\"] | set <slug> [--author|--category|--title|--excerpt] | publish <slug> [--dry-run] | authors | categories");
+    console.error("uso: blog-draft.mjs list | create <arquivo.md> [--force] | show <slug> | cover <slug> [--icon nome --chip \"texto\"] | set <slug> [--author|--category|--title|--excerpt] | publish <slug> [--dry-run] | authors | categories");
     process.exit(1);
   }
 } catch (err) {

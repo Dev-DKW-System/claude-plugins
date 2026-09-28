@@ -29,6 +29,9 @@ regras do blog, gerar a thumb no estilo da marca e publicar**.
 comandos abaixo, `<skill>` é essa pasta; use o caminho absoluto. As capas geradas ficam em
 `~/.cache/dkw-blog/covers/` (`BLOG_COVERS_DIR` muda).
 
+**Antes de tudo:** rode `bash <skill>/scripts/check.sh`. Se alguma linha disser `FALTA`, não siga: rode a
+skill `/dkw-blog:configurar` (ou diga à pessoa para rodá-la) e volte depois.
+
 ---
 
 ## Modos

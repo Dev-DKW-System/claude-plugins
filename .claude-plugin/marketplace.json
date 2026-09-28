@@ -8,8 +8,8 @@
     {
       "name": "dkw-blog",
       "source": "./plugins/dkw-blog",
-      "description": "Publica no blog do dkwsystem.com os artigos escritos no Sanity Studio: revisão editorial, capa 16:9 no estilo da marca e publicação.",
-      "version": "1.0.0"
+      "description": "Escreve e publica posts do blog do dkwsystem.com: gera texto, capa 16:9 no estilo da marca e publica no Sanity (/dkw-blog:escrever), ou publica rascunhos escritos no Studio (/dkw-blog:publicar).",
+      "version": "1.2.0"
     }
   ]
 }
